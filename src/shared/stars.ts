@@ -1,0 +1,31 @@
+// Neighbouring star systems with well-documented properties. Planet orbits use the real periods;
+// semi-major axes come from Kepler's third law (a^3 = M * P^2) unless given. Radii are in Earth radii (approximate).
+export const hms = (h: number, m: number, s: number) => 15 * (h + m / 60 + s / 3600);
+export const dms = (d: number, m: number, s: number) => (d < 0 ? -1 : 1) * (Math.abs(d) + m / 60 + s / 3600);
+
+export interface ExoPlanet { n: string; P: number; r: number; a?: number; e?: number; star?: number }
+export interface StarSys { name: string; ra: number; dec: number; ly: number; col: number; mass: number; rad: number; type: string; note: string; planets: ExoPlanet[] }
+
+const p = (n: string, P: number, r: number): ExoPlanet => ({ n, P, r });
+
+export const SYSTEMS: StarSys[] = [
+  { name: 'Proxima Centauri', ra: hms(14, 29, 42.9), dec: dms(-62, 40, 46), ly: 4.2465, col: 0xff7a4a, mass: 0.12, rad: 0.154, type: 'Red dwarf (M5.5)', note: 'The nearest star to the Sun. Proxima b orbits in its habitable zone.', planets: [p('Proxima b', 11.186, 1.1), p('Proxima d', 5.122, 0.8)] },
+  { name: 'Alpha Centauri', ra: hms(14, 39, 36.5), dec: dms(-60, 50, 2), ly: 4.37, col: 0xffeebb, mass: 1.1, rad: 1.22, type: 'Binary, Sun-like (G2V + K1V)', note: 'The closest star system. Alpha Centauri B circles A every 80 years; no planets confirmed.', planets: [{ n: 'Alpha Centauri B', P: 29184, r: 0, a: 23.4, e: 0.518, star: 0xffcf99 }] },
+  { name: "Barnard's Star", ra: hms(17, 57, 48.5), dec: dms(4, 41, 36), ly: 5.96, col: 0xff6a40, mass: 0.16, rad: 0.19, type: 'Red dwarf (M4V)', note: 'Fastest-moving star across our sky.', planets: [p('Barnard b', 3.1534, 1)] },
+  { name: 'Sirius', ra: hms(6, 45, 8.9), dec: dms(-16, 42, 58), ly: 8.6, col: 0xcfe3ff, mass: 2.06, rad: 1.71, type: 'White main-sequence star (A1V)', note: 'Brightest star in the night sky, orbited by the white dwarf Sirius B every 50 years.', planets: [{ n: 'Sirius B', P: 18310, r: 0, a: 20, e: 0.59, star: 0xffffff }] },
+  { name: 'Epsilon Eridani', ra: hms(3, 32, 55.8), dec: dms(-9, 27, 30), ly: 10.5, col: 0xffcf8a, mass: 0.82, rad: 0.74, type: 'Orange dwarf (K2V)', note: 'A young Sun-like neighbour with a debris disc and a giant planet.', planets: [p('Epsilon Eridani b', 2690, 12)] },
+  { name: 'Tau Ceti', ra: hms(1, 44, 4.1), dec: dms(-15, 56, 15), ly: 11.9, col: 0xfff0b8, mass: 0.78, rad: 0.79, type: 'Sun-like star (G8V)', note: 'Close Sun-like star; its four planets are candidates of a few Earth masses.', planets: [p('Tau Ceti g', 20, 1.5), p('Tau Ceti h', 49.4, 1.7), p('Tau Ceti e', 162.9, 1.8), p('Tau Ceti f', 636.1, 2.2)] },
+  { name: 'Vega', ra: hms(18, 36, 56.3), dec: dms(38, 47, 1), ly: 25, col: 0xcfe0ff, mass: 2.1, rad: 2.36, type: 'White main-sequence star (A0V)', note: 'Fast-spinning star ringed by a dusty debris disc. No confirmed planets.', planets: [] },
+  { name: 'LHS 1140', ra: hms(0, 44, 59.3), dec: dms(-15, 16, 18), ly: 48.8, col: 0xff6a45, mass: 0.18, rad: 0.21, type: 'Red dwarf (M4.5V)', note: 'LHS 1140 b is a rocky super-Earth in the habitable zone.', planets: [p('LHS 1140 c', 3.778, 1.3), p('LHS 1140 b', 24.737, 1.73)] },
+  { name: 'TRAPPIST-1', ra: hms(23, 6, 29.4), dec: dms(-5, 2, 29), ly: 40.7, col: 0xff5a3a, mass: 0.09, rad: 0.12, type: 'Ultracool dwarf (M8V)', note: 'Seven rocky, roughly Earth-sized planets, three in the habitable zone.',
+    planets: [p('TRAPPIST-1 b', 1.51087, 1.12), p('TRAPPIST-1 c', 2.42182, 1.1), p('TRAPPIST-1 d', 4.04961, 0.78), p('TRAPPIST-1 e', 6.09896, 0.92), p('TRAPPIST-1 f', 9.20754, 1.05), p('TRAPPIST-1 g', 12.35294, 1.13), p('TRAPPIST-1 h', 18.767, 0.76)] },
+  { name: '55 Cancri', ra: hms(8, 52, 35.8), dec: dms(28, 19, 51), ly: 41, col: 0xffc58a, mass: 0.91, rad: 0.94, type: 'Orange dwarf (K0)', note: 'Five known planets, including the lava world 55 Cancri e.', planets: [p('55 Cancri e', 0.7365, 1.88), p('55 Cancri b', 14.65, 12), p('55 Cancri c', 44.4, 9), p('55 Cancri f', 260, 9), p('55 Cancri d', 5574, 12)] },
+  { name: '51 Pegasi', ra: hms(22, 57, 28), dec: dms(20, 46, 8), ly: 50.9, col: 0xfff0c0, mass: 1.1, rad: 1.15, type: 'Sun-like star (G2IV)', note: 'In 1995 its hot Jupiter became the first planet found around a Sun-like star.', planets: [p('51 Pegasi b', 4.2308, 13)] },
+  { name: 'HD 209458', ra: hms(22, 3, 10.8), dec: dms(18, 53, 4), ly: 159, col: 0xfff0c0, mass: 1.15, rad: 1.16, type: 'Sun-like star (G0V)', note: 'Its hot Jupiter was the first planet seen crossing its star.', planets: [p('HD 209458 b', 3.5247, 15)] },
+  { name: 'TOI-700', ra: hms(6, 28, 23), dec: dms(-65, 34, 41), ly: 101.4, col: 0xff8a55, mass: 0.416, rad: 0.42, type: 'Red dwarf (M2V)', note: 'TESS found Earth-sized planets d and e in its habitable zone.', planets: [p('TOI-700 b', 9.977, 1.01), p('TOI-700 c', 16.051, 2.63), p('TOI-700 e', 27.81, 0.95), p('TOI-700 d', 37.426, 1.07)] },
+  { name: 'Kepler-186', ra: hms(19, 54, 36.7), dec: dms(43, 57, 18), ly: 579, col: 0xff7a4a, mass: 0.48, rad: 0.52, type: 'Red dwarf (M1V)', note: 'Kepler-186 f was the first Earth-sized planet found in a habitable zone (2014).', planets: [p('Kepler-186 b', 3.887, 1.07), p('Kepler-186 c', 7.267, 1.25), p('Kepler-186 d', 13.34, 1.4), p('Kepler-186 e', 22.41, 1.27), p('Kepler-186 f', 129.9, 1.17)] },
+  { name: 'Kepler-452', ra: hms(19, 44, 0.9), dec: dms(44, 16, 39), ly: 1400, col: 0xfff0c0, mass: 1.04, rad: 1.11, type: 'Sun-like star (G2V)', note: "Kepler-452 b, nicknamed Earth's cousin, orbits in 385 days.", planets: [p('Kepler-452 b', 384.8, 1.6)] },
+  { name: 'Kepler-90', ra: hms(18, 57, 44), dec: dms(49, 18, 19), ly: 2840, col: 0xfff2cc, mass: 1.2, rad: 1.2, type: 'Sun-like star (G0V)', note: 'Eight known planets, tying the Solar System for the record.',
+    planets: [p('Kepler-90 b', 7.008, 1.31), p('Kepler-90 c', 8.719, 1.19), p('Kepler-90 i', 14.449, 1.32), p('Kepler-90 d', 59.737, 2.88), p('Kepler-90 e', 91.939, 2.67), p('Kepler-90 f', 124.91, 2.89), p('Kepler-90 g', 210.6, 8.13), p('Kepler-90 h', 331.6, 11.3)] },
+  { name: 'Betelgeuse', ra: hms(5, 55, 10.3), dec: dms(7, 24, 25), ly: 548, col: 0xff7a40, mass: 16.5, rad: 764, type: 'Red supergiant (M1-2)', note: 'Nearing the end of its life. Placed in our Solar System it would swallow Mars and reach the asteroid belt.', planets: [] },
+];
